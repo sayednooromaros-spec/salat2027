@@ -1678,13 +1678,16 @@ if(!t)return;
 var m=["880127595129"];
 location.href="https://wa.me/"+m[0]+"?text="+encodeURIComponent("অ্যাপ সম্পর্কে মতামত: "+t);
 };
+b.style.cssText="position:fixed;left:16px;right:16px;bottom:86px;padding:14px;background:#0a7a42;color:#fff;border:0;border-radius:12px;font-size:16px;z-index:9999;display:none";
+document.body.appendChild(b);
+setInterval(function(){
+var s=document.body.innerText.indexOf("Leaderboard")>-1;
+var v=false;
 var all=document.querySelectorAll("div");
-var done=false;
 for(var i=0;i<all.length;i++){
-if(all[i].textContent.indexOf("Leaderboard")>-1 && all[i].textContent.length<300){
-all[i].appendChild(b);done=true;break;
+if(all[i].textContent.indexOf("Leaderboard")>-1 && all[i].offsetParent!==null){v=true;break;}
 }
-}
-if(!done)document.body.appendChild(b);
+b.style.display=v?"block":"none";
+},500);
 })();
  </script>
