@@ -1678,7 +1678,13 @@ if(!t)return;
 var m=["880127595129"];
 location.href="https://wa.me/"+m[0]+"?text="+encodeURIComponent("অ্যাপ সম্পর্কে মতামত: "+t);
 };
-var p=document.getElementById("profilePage")||document.getElementById("profile")||document.body;
-p.appendChild(b);
+var all=document.querySelectorAll("div");
+var done=false;
+for(var i=0;i<all.length;i++){
+if(all[i].textContent.indexOf("Leaderboard")>-1 && all[i].textContent.length<300){
+all[i].appendChild(b);done=true;break;
+}
+}
+if(!done)document.body.appendChild(b);
 })();
  </script>
