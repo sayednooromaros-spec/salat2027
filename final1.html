@@ -1687,7 +1687,6 @@ var all=document.querySelectorAll("div");
 for(var i=0;i<all.length;i++){
 if(all[i].textContent.indexOf("Leaderboard")>-1 && all[i].offsetParent!==null){v=true;break;}
 }
-b.style.display=document.getElementById("profilePage").offsetParent!==null?"block":"none";
-},500);
+b.style.display=getComputedStyle(document.getElementById("profilePage")).display!=="none"?"block":"none";
 })();
  </script>
