@@ -1666,17 +1666,19 @@ st.textContent=
 document.head.appendChild(st);
 })();
 </script><script></script>
-<div style="background:#fff;padding:16px;margin:16px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)">
-  <h3 style="margin:0 0 8px">💬 মতামত জানান</h3>
-  <p style="margin:0 0 12px;color:#555">অ্যাপটা কেমন লাগলো? কোনো ভুল পাইলে বা নতুন কিছু চাইলে লিখুন।</p>
-  <textarea id="feedbackText" rows="4" placeholder="এখানে আপনার মতামত লিখুন..." style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px"></textarea>
-  <button onclick="sendFeedback()" style="width:100%;margin-top:12px;padding:14px;border:none;border-radius:12px;background:#25D366;color:#fff;font-size:17px;font-weight:bold">WhatsApp এ পাঠান</button>
-</div>
+<div style="display:none;background:#fff;padding:16px;margin:16px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)">
 <script>
-<script>function sendFeedback(){
-  var text=document.getElementById('feedbackText').value.trim();
-  if(!text){alert('আগে মতামত লিখুন');return;}
-  var msg='আসসালামু আলাইকুম, অ্যাপ সম্পর্কে আমার মতামত:\n'+text;
-  window.open('https://wa.me/8801827595129?text='+encodeURIComponent(msg),'_blank');
-}
-</script>
+<script>(function(){
+var b=document.createElement("button");
+b.textContent="💬 মতামত জানান";
+b.style.cssText="width:100%;padding:14px;margin:16px 0;background:#0a7a42;color:#fff;border:0;border-radius:12px;font-size:16px";
+b.onclick=function(){
+var t=prompt("আপনার মতামত লিখুন");
+if(!t)return;
+var m=["880127595129"];
+location.href="https://wa.me/"+m[0]+"?text="+encodeURIComponent("অ্যাপ সম্পর্কে মতামত: "+t);
+};
+var p=document.getElementById("profilePage")||document.getElementById("profile")||document.body;
+p.appendChild(b);
+})();
+ </script>
